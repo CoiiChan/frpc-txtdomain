@@ -1,0 +1,50 @@
+# ============================================================================
+# frpc-txtdomain example configuration
+# ----------------------------------------------------------------------------
+# Copy this file to frpc.toml and edit the values marked TODO.
+#
+#   cp frpc.toml.example frpc.toml
+#   export FRP_AUTH_TOKEN='your-token'
+#   ./frpc-txtdomain -c frpc.toml --txt-domain frphome.coiichan.com
+#
+# The TXT-domain feature is enabled on the COMMAND LINE (--txt-domain), not in
+# this file. serverAddr / serverPort below are only a FALLBACK used when the
+# TXT lookup fails; the real endpoint is read from the domain's TXT record.
+# ============================================================================
+
+# --- Fallback endpoint (used only if the TXT lookup fails) -----------------
+serverAddr = "127.0.0.1"   # fallback only, overridden by TXT
+serverPort = 7000          # fallback only, overridden by TXT
+
+# Keep retrying instead of exiting on the first failed login.
+loginFailExit = false
+
+# Optional: use a specific DNS server (the TXT lookup honours this).
+# dnsServer = "223.5.5.5"
+
+# --- Authentication ---------------------------------------------------------
+auth.method = "token"
+# Read the token from the FRP_AUTH_TOKEN environment variable (recommended).
+auth.token = "{{ .Envs.FRP_AUTH_TOKEN }}"
+# ...or hard-code it (simpler, but less safe):
+# auth.token = "your-token-here"
+
+# --- Optional: admin / status API ------------------------------------------
+# webServer.addr = "127.0.0.1"
+# webServer.port = 7400
+
+# --- Proxies ----------------------------------------------------------------
+[[proxies]]
+name = "DemoWeb"
+type = "tcp"
+localIP = "127.0.0.1"      # TODO: address of the local service on THIS machine
+localPort = 8188           # TODO: local service port
+remotePort = 8188          # port exposed on the frps server
+
+# Add more proxies as needed:
+# [[proxies]]
+# name = "ssh"
+# type = "tcp"
+# localIP = "127.0.0.1"
+# localPort = 22
+# remotePort = 6000

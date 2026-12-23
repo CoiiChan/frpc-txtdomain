@@ -1,0 +1,28 @@
+# frpc-txtdomain example configuration (TOML)
+#
+# The static serverAddr / serverPort below are only used as a fallback when the
+# TXT lookup fails. When a TXT record is available it overrides them.
+
+serverAddr = "127.0.0.1"   # fallback only
+serverPort = 7000          # fallback only
+
+# Optional: use a specific DNS server (the TXT lookup honours this).
+# dnsServer = "223.5.5.5"
+
+# Keep retrying instead of exiting on the first failed login.
+loginFailExit = false
+
+auth.method = "token"
+auth.token = "your-token"
+
+# The TXT-domain feature is enabled on the command line, e.g.:
+#   frpc-txtdomain -c frpc.toml --txt-domain frps.example.com
+#
+# You can also set it via flags only; no config key is required.
+
+[[proxies]]
+name = "ssh"
+type = "tcp"
+localIP = "127.0.0.1"
+localPort = 22
+remotePort = 6000
